@@ -5,6 +5,7 @@ import { Glass, Group } from "./";
 
 export default component$(() => {
 	const year = useSignal<number>(2026);
+
 	useVisibleTask$(() => {
 		year.value = (new Date()).getFullYear();
 	});

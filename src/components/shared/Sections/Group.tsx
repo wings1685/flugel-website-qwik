@@ -1,9 +1,8 @@
 import { component$, Slot } from "@qwik.dev/core";
-import type { Directions, DivAttributes, Sizes } from "@/_global/types/components"
-import type { DeepGuard } from "@/_global/types/types";
+import type { DeepGuard, Directions, Sizes, DomAttributes } from "@/_global/types/types";
 import "./Group.sass";
 
-type Props = DivAttributes & {
+type Props = DomAttributes['div'] & {
 	direction?: Directions;
 	marginSize?: Extract<Sizes, 'small' | 'medium' | 'large' | 'none'>;
 }

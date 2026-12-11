@@ -3,18 +3,22 @@ import { Link } from "@qwik.dev/router";
 import { Section } from "./";
 import { Icon } from "../Utils";
 import type { PropsOf } from "@qwik.dev/core";
-import type { DeepGuard } from "@/_global/types/types";
-import type { AsDiv, AsSection, AsLink } from "@/_global/types/components";
+import type { DeepGuard, DomAttributes } from "@/_global/types/types";
 import "./Glass.sass";
 
 type IconProps = Pick<PropsOf<typeof Icon>, 'type'>;
 type Props = {
 	mini?: boolean;
 	isDark?: boolean;
-} & ( | AsDiv | AsSection | ( AsLink & {
+} & ((DomAttributes['div'] & {
+	as: 'div';
+}) | (DomAttributes['section'] & {
+	as?: 'section';
+}) | (DomAttributes['a'] & {
+	as: 'a';
 	href: string;
 	icon?: IconProps['type'];
-}) );
+}));
 
 export default component$((props: DeepGuard<Props>) => {
 	if (props.as === 'a') {

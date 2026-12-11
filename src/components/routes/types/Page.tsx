@@ -14,8 +14,8 @@ export default component$(() => {
 		const glassDeepGuard = await getHighlightedCode(codeDeepGuard.glass);
 
 		const iconsProps = await getHighlightedCode(unescapeTag(codeProps.icon));
-		const pageTitleProps = await getHighlightedCode(unescapeTag(codeProps.pageTitle));
 		const typesProps = await getHighlightedCode(unescapeTag(codeProps.types));
+		const pageTitleProps = await getHighlightedCode(unescapeTag(codeProps.pageTitle));
 		const groupProps = await getHighlightedCode(unescapeTag(codeProps.group));
 
 		const glassExclude = await getHighlightedCode(unescapeTag(codeExclude.glass));
@@ -27,8 +27,8 @@ export default component$(() => {
 			},
 			props: {
 				icon: iconsProps,
-				pageTitle: pageTitleProps,
 				types: typesProps,
+				pageTitle: pageTitleProps,
 				group: groupProps,
 			},
 			exclude: {
