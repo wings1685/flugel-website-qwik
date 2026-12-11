@@ -9,6 +9,8 @@ export default component$(() => {
 	const navOpenedContext = provideSignalContext(useContext(navOpened));
 	const loc = useLocation();
 
+	const page = useComputed$(() => loc.url.pathname.replace(/\//g, '') || 'top');
+
 	const handleClick$ = $(async (isController?: boolean) => {
 		if (isController) {
 			await navOpenedContext.set$(!navOpenedContext.signal.value);
@@ -16,7 +18,6 @@ export default component$(() => {
 			await navOpenedContext.set$(false);
 		}
 	});
-	const page = useComputed$(() => loc.url.pathname.replace(/\//g, '') || 'top');
 
 	return (
 		<header>
