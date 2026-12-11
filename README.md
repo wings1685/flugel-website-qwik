@@ -6,7 +6,7 @@
 
 ## Tech Stack
 
-- Qwik City 1.20.0 (SSG)
+- Qwik City 2.0.0-rc.5 (SSG)
 - TypeScript
 - Sass
 - ky
@@ -19,6 +19,7 @@
 - グローバルストアから Context へ変更
 - Meta 生成機構を Qwik に合わせた上で適用（Solid JSX → Qwik JSX、SiteMeta コンポーネント → siteMeta ファイル、MetaTags コンポーネント → export const head）
 - Shiki コードの色付け実行をビルド時に生成、クライアント時の実行なし
+- Performance タブで、トップアクセス・リンク遷移・戻る進む遷移の LCP を計測
 
 ## Replaced Festival Repositories
 
@@ -34,6 +35,7 @@
 
 - [同一サイトの 9 フレームワークパターンでのリプレイス祭](https://wings.hatenablog.com/entry/replaceFestival)
 - [Meta 生成機構祭](https://wings.hatenablog.com/entry/metaFestival)
+- [Astro の MPA / SPA で Performance タブでの数値に差は出るだろうか](https://wings.hatenablog.com/entry/AstroMPAvSPA)
 
 ## Folder Map
 
