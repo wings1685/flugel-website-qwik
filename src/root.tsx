@@ -1,13 +1,8 @@
-import { component$ } from "@qwik.dev/core";
+import { component$, Slot } from "@qwik.dev/core";
 import { DocumentHeadTags, RouterOutlet, useQwikRouter } from "@qwik.dev/router";
-import { SSRRaw } from "@qwik.dev/core/internal";
 import "./global.css";
 
-type Props = {
-	snippet: string;
-};
-
-export default component$((props: Props) => {
+export default component$(() => {
 	useQwikRouter();
 
 	return (
@@ -22,7 +17,7 @@ export default component$((props: Props) => {
 				<link rel="preconnect" href="https://fonts.googleapis.com" />
 				<link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
 				<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+2:wght@400&display=swap" />
-				<SSRRaw data={ props.snippet } />
+				<Slot />
 			</head>
 			<body lang="ja">
 				<RouterOutlet />

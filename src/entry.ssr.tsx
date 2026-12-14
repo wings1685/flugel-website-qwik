@@ -13,10 +13,15 @@
 import { createRenderer } from "@qwik.dev/router";
 import Root from "./root";
 import WithComments from "@/_global/snippets/withComments.html?raw";
+import { SSRRaw } from "@qwik.dev/core/internal";
 
 export default createRenderer((opts) => {
 	return {
-		jsx: <Root snippet={ WithComments } />,
+		jsx: (
+			<Root>
+				<SSRRaw data={ WithComments } />
+			</Root>
+		),
 		options: {
 			...opts,
 			containerAttributes: {
