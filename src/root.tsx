@@ -1,10 +1,13 @@
 import { component$ } from "@qwik.dev/core";
 import { DocumentHeadTags, RouterOutlet, useQwikRouter } from "@qwik.dev/router";
 import { SSRRaw } from "@qwik.dev/core/internal";
-import WithComments from "@/_global/snippets/withComments.html?raw";
 import "./global.css";
 
-export default component$(() => {
+type Props = {
+	snippet: string;
+};
+
+export default component$((props: Props) => {
 	useQwikRouter();
 
 	return (
@@ -19,7 +22,7 @@ export default component$(() => {
 				<link rel="preconnect" href="https://fonts.googleapis.com" />
 				<link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
 				<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+2:wght@400&display=swap" />
-				<SSRRaw data={ WithComments } />
+				<SSRRaw data={ props.snippet } />
 			</head>
 			<body lang="ja">
 				<RouterOutlet />
